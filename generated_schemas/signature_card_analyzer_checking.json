@@ -1,0 +1,32 @@
+{
+  "baseAnalyzerId": "prebuilt-document",
+  "description": "Extract information from a checking account signature card.",
+  "models": {
+    "completion": "prebuilt-analyzer-completion",
+    "embedding": "prebuilt-analyzer-embedding"
+  },
+  "fieldSchema": {
+    "fields": {
+      "account_number": {
+        "type": "string",
+        "method": "generate",
+        "description": "The checking account number explicitly shown on the card. Preserve leading zeros and visible separators. Do not use a routing number, customer ID, or check number."
+      },
+      "name": {
+        "type": "string",
+        "method": "generate",
+        "description": "The full names of the checking account owners as written on the card. Separate multiple owners with semicolons. Exclude beneficiaries and bank staff unless explicitly identified as owners."
+      },
+      "address": {
+        "type": "string",
+        "method": "generate",
+        "description": "The checking account owners' mailing address as written on the card, including street, city, state or province, and postal code when present. Do not use the bank branch address."
+      },
+      "overdraft_authorization": {
+        "type": "string",
+        "method": "generate",
+        "description": "The overdraft authorization or selection explicitly recorded on the card. Do not infer consent."
+      }
+    }
+  }
+}

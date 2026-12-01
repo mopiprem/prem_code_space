@@ -1,0 +1,37 @@
+{
+  "baseAnalyzerId": "prebuilt-document",
+  "description": "Extract information from a business account signature card.",
+  "models": {
+    "completion": "prebuilt-analyzer-completion",
+    "embedding": "prebuilt-analyzer-embedding"
+  },
+  "fieldSchema": {
+    "fields": {
+      "special_title": {
+        "type": "string",
+        "method": "generate",
+        "description": "Any business account title, designation, or capacity explicitly written on the card, such as doing business as, trustee, or an officer title. Preserve the wording and any stated association with a person or organization. Do not infer a title or signing authority."
+      },
+      "signature_card": {
+        "type": "string",
+        "method": "generate",
+        "description": "Report the business account signature card title as written and whether signature marks are visible in its signer sections. Distinguish an organization resolution from a signature card when explicitly labeled. Do not transcribe or authenticate signatures."
+      },
+      "signature_check": {
+        "type": "string",
+        "method": "generate",
+        "description": "The signature check or verification status explicitly recorded for business account signers, including marked checkboxes or written statuses. Do not treat an officer title, resolution, or visible signature as proof of verification."
+      },
+      "business_name": {
+        "type": "string",
+        "method": "generate",
+        "description": "The legal business or organization name explicitly written on the card. Preserve the name as written."
+      },
+      "authorized_signers": {
+        "type": "string",
+        "method": "generate",
+        "description": "The names and stated roles of people explicitly identified as authorized signers. Separate multiple signers with semicolons. Do not infer authority from a signature alone."
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Analyze one signature card",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/dynamic_schema.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

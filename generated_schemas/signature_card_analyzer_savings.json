@@ -1,0 +1,27 @@
+{
+  "baseAnalyzerId": "prebuilt-document",
+  "description": "Extract information from a savings account signature card.",
+  "models": {
+    "completion": "prebuilt-analyzer-completion",
+    "embedding": "prebuilt-analyzer-embedding"
+  },
+  "fieldSchema": {
+    "fields": {
+      "name": {
+        "type": "string",
+        "method": "generate",
+        "description": "The full names of the savings account owners as written on the card. Separate multiple owners with semicolons. Exclude beneficiaries unless also explicitly identified as owners."
+      },
+      "ownership_of_account": {
+        "type": "string",
+        "method": "generate",
+        "description": "The ownership arrangement explicitly written or selected for the savings account, such as individual, joint, or trust. Report only the recorded selection; do not infer ownership from the number of names or signatures."
+      },
+      "withdrawal_instructions": {
+        "type": "string",
+        "method": "generate",
+        "description": "Any withdrawal instructions or restrictions explicitly written or selected on the card. Do not infer restrictions."
+      }
+    }
+  }
+}

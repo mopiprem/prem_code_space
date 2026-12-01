@@ -1,0 +1,57 @@
+{
+  "baseAnalyzerId": "prebuilt-document",
+  "description": "Extract information recorded on a bank account signature card.",
+  "models": {
+    "completion": "prebuilt-analyzer-completion",
+    "embedding": "prebuilt-analyzer-embedding"
+  },
+  "fieldSchema": {
+    "fields": {
+      "account_number": {
+        "type": "string",
+        "method": "generate",
+        "description": "The account number shown on the signature card. Preserve leading zeros and any visible separators. Do not use a routing number or other identifier."
+      },
+      "name": {
+        "type": "string",
+        "method": "generate",
+        "description": "The full name or names of the account owner or owners as written on the card. Do not include beneficiary names unless they are also identified as account owners."
+      },
+      "special_title": {
+        "type": "string",
+        "method": "generate",
+        "description": "Any special account title, designation, or capacity explicitly written on the card, such as trustee, guardian, or doing business as. Do not infer a title."
+      },
+      "address": {
+        "type": "string",
+        "method": "generate",
+        "description": "The account owner's mailing or residential address as written, including street, city, state or province, and postal code when present."
+      },
+      "ownership_of_account": {
+        "type": "string",
+        "method": "generate",
+        "description": "The account ownership type or arrangement explicitly stated or selected on the card, such as individual, joint, trust, or joint with right of survivorship. Do not infer ownership."
+      },
+      "beneficiary_designation": {
+        "type": "string",
+        "method": "generate",
+        "description": "The beneficiary designation explicitly stated or selected on the card, such as payable on death or transfer on death, including applicable instructions or percentages if provided. Do not infer a designation."
+      },
+      "beneficiary_names": {
+        "type": "string",
+        "method": "generate",
+        "description": "The full names of all people or entities explicitly identified as beneficiaries on the card, as written. Separate multiple names with semicolons. Do not include account owners unless also named as beneficiaries."
+      },
+      "signature_card": {
+        "type": "string",
+        "method": "generate",
+        "description": "Describe whether the document is explicitly labeled or identifiable as an account signature card and whether signature marks are visible. Do not transcribe or authenticate signatures."
+      },
+      "signature_check": {
+        "type": "string",
+        "method": "generate",
+        "description": "The result of any signature check or verification explicitly recorded on the card, including a marked checkbox or written status. Do not infer that a signature is genuine or verified from its appearance."
+      }
+    }
+  }
+}

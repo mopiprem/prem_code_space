@@ -1,0 +1,72 @@
+{
+  "checking": {
+    "fields": ["account_number", "name", "address"],
+    "field_descriptions": {
+      "account_number": "The checking account number explicitly shown on the card. Preserve leading zeros and visible separators. Do not use a routing number, customer ID, or check number.",
+      "name": "The full names of the checking account owners as written on the card. Separate multiple owners with semicolons. Exclude beneficiaries and bank staff unless explicitly identified as owners.",
+      "address": "The checking account owners' mailing address as written on the card, including street, city, state or province, and postal code when present. Do not use the bank branch address."
+    },
+    "additional_fields": {
+      "overdraft_authorization": {
+        "type": "string",
+        "method": "generate",
+        "description": "The overdraft authorization or selection explicitly recorded on the card. Do not infer consent."
+      }
+    }
+  },
+  "savings": {
+    "fields": ["name", "ownership_of_account"],
+    "field_descriptions": {
+      "name": "The full names of the savings account owners as written on the card. Separate multiple owners with semicolons. Exclude beneficiaries unless also explicitly identified as owners.",
+      "ownership_of_account": "The ownership arrangement explicitly written or selected for the savings account, such as individual, joint, or trust. Report only the recorded selection; do not infer ownership from the number of names or signatures."
+    },
+    "additional_fields": {
+      "withdrawal_instructions": {
+        "type": "string",
+        "method": "generate",
+        "description": "Any withdrawal instructions or restrictions explicitly written or selected on the card. Do not infer restrictions."
+      }
+    }
+  },
+  "joint": {
+    "aliases": ["Joint Account"],
+    "fields": ["account_number", "name", "address", "ownership_of_account", "beneficiary_designation", "beneficiary_names", "signature_card", "signature_check"],
+    "field_descriptions": {
+      "account_number": "The joint account number explicitly recorded on the card. Preserve leading zeros and visible separators. Exclude routing numbers and customer identifiers.",
+      "name": "The full names of all joint account owners as written on the card. Separate owners with semicolons. Do not include beneficiaries, witnesses, or bank staff unless also explicitly identified as owners.",
+      "address": "The mailing or residential addresses explicitly associated with the joint account owners, including city, state or province, and postal code when present. Preserve owner-to-address associations when stated; exclude bank branch addresses.",
+      "ownership_of_account": "The joint ownership arrangement explicitly written or selected, including with or without right of survivorship when stated. Do not infer survivorship from multiple owners or the filename.",
+      "beneficiary_designation": "The beneficiary arrangement explicitly written or selected for this joint account, including payable-on-death or transfer-on-death instructions and any stated percentages. Do not infer a designation from a listed name alone.",
+      "beneficiary_names": "The full names of people or entities explicitly named as beneficiaries of the joint account. Separate multiple names with semicolons. Exclude joint owners unless also explicitly designated as beneficiaries.",
+      "signature_card": "Report the joint account signature card title as written and whether signature marks are visible for the joint owners. Do not transcribe handwriting as a person's name or authenticate signatures.",
+      "signature_check": "The signature verification result explicitly recorded for the joint account owners, including marked checkboxes or written statuses. Do not infer verification or authenticity from visible signature marks."
+    },
+    "additional_fields": {
+      "signing_authority": {
+        "type": "string",
+        "method": "generate",
+        "description": "The stated signing or withdrawal authority for joint account holders, such as whether one or all holders must sign. Do not infer authority."
+      }
+    }
+  },
+  "business": {
+    "fields": ["special_title", "signature_card", "signature_check"],
+    "field_descriptions": {
+      "special_title": "Any business account title, designation, or capacity explicitly written on the card, such as doing business as, trustee, or an officer title. Preserve the wording and any stated association with a person or organization. Do not infer a title or signing authority.",
+      "signature_card": "Report the business account signature card title as written and whether signature marks are visible in its signer sections. Distinguish an organization resolution from a signature card when explicitly labeled. Do not transcribe or authenticate signatures.",
+      "signature_check": "The signature check or verification status explicitly recorded for business account signers, including marked checkboxes or written statuses. Do not treat an officer title, resolution, or visible signature as proof of verification."
+    },
+    "additional_fields": {
+      "business_name": {
+        "type": "string",
+        "method": "generate",
+        "description": "The legal business or organization name explicitly written on the card. Preserve the name as written."
+      },
+      "authorized_signers": {
+        "type": "string",
+        "method": "generate",
+        "description": "The names and stated roles of people explicitly identified as authorized signers. Separate multiple signers with semicolons. Do not infer authority from a signature alone."
+      }
+    }
+  }
+}
